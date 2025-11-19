@@ -1,0 +1,64 @@
+2025-11-13 04:10:12,983 INFO  PipelineRun: {"pipelineName": "Ingest_Customers", "runId": "run_001", "status": "InProgress", "trigger": "Schedule", "startTime": "2025-11-13T04:10:12Z"}
+
+2025-11-13 04:10:13,004 INFO  Activity: {"activityName": "GetMetadata_Customers", "type": "GetMetadata", "status": "InProgress"}
+
+2025-11-13 04:10:14,991 INFO  Activity: {"activityName": "GetMetadata_Customers", "status": "Succeeded", "durationMs": 1987}
+
+2025-11-13 04:10:15,110 INFO  Activity: {"activityName": "Copy_Customers", "type": "Copy", "status": "InProgress", "source": "Blob/Raw/Customers.csv", "sink": "SQL/DW/Customer"}
+
+2025-11-13 04:11:17,552 ERROR Activity: {"activityName": "Copy_Customers", "status": "Failed", "errorCode": "SQL_CONN_408", "message": "Timeout during database connection", "retryCount": 1}
+
+2025-11-13 04:11:18,552 INFO  Retry: {"activityName": "Copy_Customers", "retryingInSec": 5}
+
+2025-11-13 04:11:23,803 INFO  Activity: {"activityName": "Copy_Customers", "status": "Succeeded", "durationMs": 67891}
+
+2025-11-13 04:11:24,000 INFO  PipelineRun: {"pipelineName": "Ingest_Customers", "runId": "run_001", "status": "Succeeded", "endTime": "2025-11-13T04:11:24Z", "durationMin": 1.2}
+
+
+
+2025-11-13 06:22:01,004 INFO  PipelineRun: {"pipelineName": "Ingest_Orders", "runId": "run_045", "status": "InProgress", "trigger": "Manual"}
+
+2025-11-13 06:22:02,194 INFO  Activity: {"activityName": "Validate_Orders", "type": "Script", "status": "InProgress"}
+
+2025-11-13 06:22:05,884 ERROR Activity: {"activityName": "Validate_Orders", "status": "Failed", "errorCode": "VAL_900", "message": "Column 'OrderAmount' contains invalid values"}
+
+2025-11-13 06:22:06,991 INFO  PipelineRun: {"pipelineName": "Ingest_Orders", "runId": "run_045", "status": "Failed", "error": "Validation Failed", "endTime": "2025-11-13T06:22:06Z"}
+
+
+
+2025-11-13 11:15:44,555 INFO  PipelineRun: {"pipelineName": "Transform_Sales", "runId": "run_233", "status": "InProgress"}
+
+2025-11-13 11:15:46,114 INFO  Notebook: {"cluster": "adb-prod", "notebookPath": "/Transform/SalesTransform", "status": "Started"}
+
+2025-11-13 11:17:55,879 WARN Notebook: {"status": "Warning", "message": "UDF execution slow - possible skew detected"}
+
+2025-11-13 11:18:32,002 INFO  Notebook: {"status": "Succeeded", "durationMin": 2.7}
+
+2025-11-13 11:18:33,014 INFO PipelineRun: {"pipelineName": "Transform_Sales", "runId": "run_233", "status": "Succeeded"}
+
+
+
+2025-11-13 13:29:55,113 INFO  PipelineRun: {"pipelineName": "Load_Analytics", "runId": "run_998", "status": "InProgress"}
+
+2025-11-13 13:29:57,517 INFO  Activity: {"activityName": "Load_FactSales", "type": "Copy", "status": "InProgress"}
+
+2025-11-13 13:33:14,772 ERROR Activity: {"activityName": "Load_FactSales", "status": "Failed", "errorCode": "STORAGE_403", "message": "Access denied for Blob container 'curated'"}
+
+2025-11-13 13:33:15,228 INFO  Activity: {"activityName": "Load_DimProduct", "type": "Copy", "status": "InProgress"}
+
+2025-11-13 13:34:28,001 INFO  Activity: {"activityName": "Load_DimProduct", "status": "Succeeded"}
+
+2025-11-13 13:34:29,443 WARN PipelineRun: {"pipelineName": "Load_Analytics", "runId": "run_998", "status": "Warning", "message": "Partial failure - FactSales not loaded"}
+
+2025-11-13 13:34:30,100 INFO  PipelineRun: {"pipelineName": "Load_Analytics", "runId": "run_998", "status": "CompletedWithWarnings"}
+
+
+
+2025-11-13 15:41:01,014 INFO PipelineRun: {"pipelineName": "Ingest_Inventory", "runId": "run_878", "status": "InProgress"}
+
+2025-11-13 15:41:04,224 INFO Activity: {"activityName": "Copy_Inventory", "type": "Copy", "status": "InProgress"}
+
+2025-11-13 15:44:18,447 INFO Activity: {"activityName": "Copy_Inventory", "status": "Succeeded"}
+
+2025-11-13 15:44:20,002 INFO PipelineRun: {"pipelineName": "Ingest_Inventory", "runId": "run_878", "status": "Succeeded"}
+

@@ -1,0 +1,6 @@
+sentence-transformers
+chromadb
+nltk
+fastapi
+uvicorn
+pydantic
